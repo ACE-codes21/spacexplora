@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Explorer - Interactive 3D Space Simulations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+    
+    <!-- Corner Decorations -->
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration top-right"></div>
+    <div class="corner-decoration bottom-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+    
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <h1>Space Explorer</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#simulations">Simulations</a></li>
+            <li><a href="#evolution">Evolution</a></li>
+            <li><a href="#learn">Education</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Explore the Universe</h2>
+            <p>Experience ultra-realistic 3D simulations of space entities • From the Big Bang to modern discoveries</p>
+            <button class="cta-button" onclick="startExploration()">
+                <span>Begin Your Journey</span>
+            </button>
+        </div>
+        <div id="hero-canvas" class="canvas-container"></div>
+    </section>
+
+    <!-- Simulation Categories -->
+    <section id="simulations" class="categories">
+        <h2>Mission Control</h2>
+        <div class="category-grid">
+            <div class="category-card" data-simulation="solar-system">
+                <div class="card-icon">🪐</div>
+                <h3>Solar System</h3>
+                <p>Explore our planetary neighborhood with accurate orbits and scaled models</p>
+            </div>
+            <div class="category-card" data-simulation="stars">
+                <div class="card-icon">⭐</div>
+                <h3>Stars & Nebulae</h3>
+                <p>Witness stellar birth, life cycles, and spectacular nebula formations</p>
+            </div>
+            <div class="category-card" data-simulation="galaxies">
+                <div class="card-icon">🌌</div>
+                <h3>Galaxies</h3>
+                <p>Navigate through spiral, elliptical, and irregular galaxies</p>
+            </div>
+            <div class="category-card" data-simulation="black-holes">
+                <div class="card-icon">🕳️</div>
+                <h3>Black Holes</h3>
+                <p>Experience gravitational lensing and accretion disk phenomena</p>
+            </div>
+            <div class="category-card" data-simulation="big-bang">
+                <div class="card-icon">💥</div>
+                <h3>Big Bang</h3>
+                <p>Witness the birth of the universe and cosmic evolution</p>
+            </div>
+            <div class="category-card" data-simulation="exoplanets">
+                <div class="card-icon">🌍</div>
+                <h3>Exoplanets</h3>
+                <p>Discover planets beyond our solar system</p>
+            </div>
+            <div class="category-card" data-simulation="earth">
+                <div class="card-icon">🌎</div>
+                <h3>Planet Earth</h3>
+                <p>High-fidelity model with atmosphere, clouds, and city lights</p>
+            </div>
+            <div class="category-card" data-simulation="wormhole">
+                <div class="card-icon">🌀</div>
+                <h3>Wormholes</h3>
+                <p>Theoretical tunnels through spacetime fabric</p>
+            </div>
+            <div class="category-card" data-simulation="supernovae">
+                <div class="card-icon">💥</div>
+                <h3>Supernovae</h3>
+                <p>Explosive stellar deaths and element creation</p>
+            </div>
+            <div class="category-card" data-simulation="quasar">
+                <div class="card-icon">💫</div>
+                <h3>Quasars</h3>
+                <p>Most luminous objects in the universe</p>
+            </div>
+            <div class="category-card" data-simulation="dark-matter">
+                <div class="card-icon">👁️</div>
+                <h3>Dark Matter</h3>
+                <p>Invisible matter holding galaxies together</p>
+            </div>
+            <div class="category-card" data-simulation="gravitational-waves">
+                <div class="card-icon">〰️</div>
+                <h3>Gravitational Waves</h3>
+                <p>Ripples in spacetime from cosmic events</p>
+            </div>
+            <div class="category-card" data-simulation="pulsar">
+                <div class="card-icon">📡</div>
+                <h3>Pulsars</h3>
+                <p>Rapidly rotating neutron stars</p>
+            </div>
+            <div class="category-card" data-simulation="cosmic-web">
+                <div class="card-icon">🕸️</div>
+                <h3>Cosmic Web</h3>
+                <p>Large-scale structure of the universe</p>
+            </div>
+            <div class="category-card" data-simulation="multiverse">
+                <div class="card-icon">🎭</div>
+                <h3>Multiverse</h3>
+                <p>Theoretical parallel universes</p>
+            </div>
+            <div class="category-card" data-simulation="asteroid-impact">
+                <div class="card-icon">☄️</div>
+                <h3>Asteroid Impact</h3>
+                <p>Cosmic collision dynamics</p>
+            </div>
+            <div class="category-card" data-simulation="magnetar">
+                <div class="card-icon">🧲</div>
+                <h3>Magnetars</h3>
+                <p>Most magnetic objects in the universe</p>
+            </div>
+            <div class="category-card" data-simulation="cosmic-strings">
+                <div class="card-icon">🧵</div>
+                <h3>Cosmic Strings</h3>
+                <p>Theoretical 1D topological defects</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Simulation Container -->
+    <section id="simulation-viewer" class="simulation-section">
+        <div class="simulation-header">
+            <h2 id="sim-title">Solar System Simulation</h2>
+            <div class="simulation-controls">
+                <button id="play-pause" class="control-btn"><span>⏸️ Pause</span></button>
+                <button id="reset" class="control-btn"><span>🔄 Reset</span></button>
+                <button id="fullscreen" class="control-btn"><span>⛶ Fullscreen</span></button>
+            </div>
+        </div>
+        <div id="main-canvas" class="canvas-container main-canvas">
+            <div class="stats-badge">Live Simulation</div>
+        </div>
+        <div class="info-panel holographic" id="info-panel">
+            <h3>Information Panel</h3>
+            <div id="info-content">
+                <p>Click on any celestial object to learn more about it.</p>
+            </div>
+        </div>
+        <div class="timeline-controls">
+            <label>Speed: <input type="range" id="speed-slider" min="0" max="100" value="50"></label>
+            <label>Scale: <input type="range" id="scale-slider" min="1" max="100" value="50"></label>
+        </div>
+    </section>
+
+    <!-- Evolution Timeline -->
+    <section id="evolution" class="evolution-section">
+        <h2>Cosmic Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item" data-era="big-bang">
+                <div class="timeline-marker">💥</div>
+                <div class="timeline-content">
+                    <h3>Big Bang (13.8 Billion Years Ago)</h3>
+                    <p>The universe begins with a massive expansion from a singular point</p>
+                    <button onclick="loadEvolutionSim('big-bang')">View Simulation</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="first-stars">
+                <div class="timeline-marker">⭐</div>
+                <div class="timeline-content">
+                    <h3>First Stars (13.6 BYA)</h3>
+                    <p>Population III stars form from primordial hydrogen and helium</p>
+                    <button onclick="loadEvolutionSim('first-stars')">View Simulation</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="galaxies">
+                <div class="timeline-marker">🌌</div>
+                <div class="timeline-content">
+                    <h3>Galaxy Formation (13.4 BYA)</h3>
+                    <p>Gravity pulls matter together forming the first galaxies</p>
+                    <button onclick="loadEvolutionSim('galaxies')">View Simulation</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="solar-system">
+                <div class="timeline-marker">☀️</div>
+                <div class="timeline-content">
+                    <h3>Solar System (4.6 BYA)</h3>
+                    <p>Our sun and planets form from a collapsing molecular cloud</p>
+                    <button onclick="loadEvolutionSim('solar-system')">View Simulation</button>
+                </div>
+            </div>
+            <div class="timeline-item" data-era="modern">
+                <div class="timeline-marker">🛰️</div>
+                <div class="timeline-content">
+                    <h3>Modern Era (Present)</h3>
+                    <p>Advanced telescopes reveal exoplanets, black holes, and dark matter</p>
+                    <button onclick="loadEvolutionSim('modern')">View Simulation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Content -->
+    <section id="learn" class="learn-section">
+        <h2>Knowledge Base</h2>
+        <div class="learn-grid">
+            <div class="learn-card">
+                <h3>🌍 Planets</h3>
+                <p>Rocky terrestrial worlds and gas giants with their unique characteristics</p>
+                <ul>
+                    <li>Formation and composition</li>
+                    <li>Atmospheres and climates</li>
+                    <li>Moons and ring systems</li>
+                </ul>
+            </div>
+            <div class="learn-card">
+                <h3>⭐ Stars</h3>
+                <p>Nuclear furnaces that power the cosmos</p>
+                <ul>
+                    <li>Main sequence to supernovae</li>
+                    <li>Spectral classification</li>
+                    <li>Binary and multiple star systems</li>
+                </ul>
+            </div>
+            <div class="learn-card">
+                <h3>🕳️ Black Holes</h3>
+                <p>Regions of spacetime with extreme gravity</p>
+                <ul>
+                    <li>Event horizons and singularities</li>
+                    <li>Hawking radiation</li>
+                    <li>Supermassive black holes</li>
+                </ul>
+            </div>
+            <div class="learn-card">
+                <h3>🌌 Galaxies</h3>
+                <p>Massive systems of stars, gas, and dark matter</p>
+                <ul>
+                    <li>Spiral, elliptical, and irregular types</li>
+                    <li>Galaxy collisions and mergers</li>
+                    <li>The Milky Way and beyond</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>◆ Space Explorer ◆</p>
+        <p>Advanced 3D Space Visualization Platform</p>
+        <p>Explore • Learn • Discover the Cosmos</p>
+    </footer>
+    
+    <!-- Data Display Panel -->
+    <div class="data-display" id="data-display">
+        <h4>System Status</h4>
+        <div class="data-item">
+            <span>Simulation:</span>
+            <span id="sim-status">Active</span>
+        </div>
+        <div class="data-item">
+            <span>FPS:</span>
+            <span id="fps-counter">60</span>
+        </div>
+        <div class="data-item">
+            <span>Objects:</span>
+            <span id="object-count">-</span>
+        </div>
+        <div class="data-item">
+            <span>Speed:</span>
+            <span id="speed-display">1.0x</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/OrbitControls.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/simulations/solar-system.js"></script>
+    <script src="js/simulations/galaxies.js"></script>
+    <script src="js/simulations/black-holes.js"></script>
+    <script src="js/simulations/stars.js"></script>
+    <script src="js/simulations/evolution.js"></script>
+    <script src="js/simulations/earth.js"></script>
+    <script src="js/simulations/advanced.js"></script>
+</body>
+</html>
